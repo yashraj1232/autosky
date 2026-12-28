@@ -1,0 +1,9 @@
+build/
+dist/
+!dist/
+dist/*
+!dist/FreefallWin-0.1.0-win-x64.zip
+!dist/FreefallWin-0.1.0-win-x64.zip.sha256
+tests/bin/
+tests/obj/
+obj/
