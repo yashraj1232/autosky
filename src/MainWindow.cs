@@ -239,7 +239,7 @@ namespace FreefallWin
 
             layout.Children.Add(BodyText("A task, one screen.", 18, Paper, 0, 4));
             layout.Children.Add(BodyText(
-                "Describe what you want. FreefallWin can look at one frame and suggest safe desktop steps.",
+                "First configure a model under Provider settings. Type a task, add a screen image to get desktop steps, then approve each step.",
                 13,
                 Muted,
                 0,
@@ -258,9 +258,9 @@ namespace FreefallWin
                 CaretBrush = Teal,
                 BorderBrush = Brush("#3A4B52"),
                 BorderThickness = new Thickness(1),
-                FontSize = 14
+                FontSize = 14,
+                ToolTip = "Example: Find the search bar and type weather."
             };
-            taskBox.Text = "Summarize what is on screen";
             layout.Children.Add(taskBox);
 
             var controls = new StackPanel
@@ -298,7 +298,7 @@ namespace FreefallWin
             };
             privacyContent.Children.Add(includeScreenBox);
             screenNote = BodyText(
-                "Off by default. When enabled, one resized image is sent only after you confirm the request. Close sensitive windows first.",
+                "Off by default. Leave your target app in front, then switch back here. FreefallWin briefly hides itself to capture the window behind it. No screen image means no desktop-action proposals.",
                 12,
                 Muted,
                 0,

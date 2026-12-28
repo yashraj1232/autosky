@@ -4,6 +4,19 @@ FreefallWin is a separate, native Windows desktop assistant inspired by the
 voice-and-screen workflow of the reference app. It is an independent
 implementation; no reference-app source or artwork is included.
 
+## Quick start
+
+1. [Download the Windows ZIP](https://raw.githubusercontent.com/yashraj1232/autosky/main/dist/FreefallWin-0.1.0-win-x64.zip), extract it, then open `FreefallWin.exe`. Windows may warn that this unsigned app is not recognized.
+2. Select **Provider settings**. The default URL and model use OpenAI, so enter an OpenAI API key and select **Save settings**. A ChatGPT subscription alone is not an API key. For another compatible service, replace the URL, model, and key with its settings. A local endpoint can be used without a key.
+3. Type a task in the large box. For a first test, open a harmless window such as Notepad and ask: “Find a blank spot and type hello.”
+4. To let the assistant see and propose computer actions, check **Include one fresh image of my primary screen**. Leave the app you want help with in front, then switch back to FreefallWin. The app briefly hides itself to capture the window behind it. **Without this checkbox, it only answers in text and will not propose any actions.**
+5. Select **Review request**. Read the confirmation naming where the request goes; choose **Yes** to send it. Read the result and proposed steps on the right. Nothing runs yet.
+6. Select **Approve & run** for one step at a time, or **Skip** to leave that step undone. **Discard remaining steps** cancels the rest. Review the target window before each approval.
+
+**Voice:** select **Start voice input**, speak, then select **Stop & transcribe**. Choose **Yes** in the separate confirmation to send the recording to your configured transcription endpoint. Read and edit the transcription in the task box, then select **Review request** when ready. The assistant does not listen in the background.
+
+**Important:** The default chat model needs a valid API key and vision-capable model for screen tasks. API usage may cost money; provider charges and retention follow that provider. Start with a harmless window because approved actions are sent to the foreground app captured when you submitted the request.
+
 ## What this first release does
 
 - Accepts typed requests and push-to-record microphone input.
@@ -48,6 +61,11 @@ Remote endpoints must use HTTPS because provider keys use bearer
 authorization. Plain HTTP is accepted only for loopback addresses such as
 `localhost`, `127.0.0.1`, and `::1`; the settings screen labels those as local
 endpoints. A loopback service may still forward requests elsewhere.
+
+The default chat model is `gpt-4o-mini`; it needs an OpenAI API key and is not
+included with a ChatGPT subscription. Create or copy an API key from the model
+provider, then enter it in **Provider settings**. Local endpoints can omit the
+key if their server allows it.
 
 The provider must support `POST {base-url}/chat/completions` with an
 OpenAI-compatible messages format and, for voice, `POST
